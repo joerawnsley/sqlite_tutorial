@@ -1,0 +1,15 @@
+--display all tables in full
+SELECT * FROM CUSTOMER;
+SELECT * FROM CUSTOMER_ORDER;
+SELECT * FROM CUSTOMER_REVENUE;
+SELECT * FROM PRODUCT;
+
+-- combine customer details and revenue
+SELECT CUSTOMER.NAME, REGION, STREET_ADDRESS || ', ' || city || ', ' || state || ' ' || ZIP AS 'address', '£' || REVENUE AS revenue
+FROM CUSTOMER INNER JOIN CUSTOMER_REVENUE
+ON CUSTOMER.NAME = CUSTOMER_REVENUE.NAME;
+
+-- aggregate quantities of materials ordered along with their description
+SELECT DESCRIPTION, SUM(ORDER_QTY) AS 'qty required'
+FROM CUSTOMER_ORDER INNER JOIN PRODUCT ON CUSTOMER_ORDER.PRODUCT_ID = PRODUCT.PRODUCT_ID
+GROUP BY DESCRIPTION;
